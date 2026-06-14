@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Your Discovery Call — ItWorks</title>
+  <meta name="description" content="Tell us about your business. Fill in the short BANT form and we'll come to your free 30-minute Discovery Call prepared with tailored ideas — not a generic pitch." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta property="og:title" content="Book Your Discovery Call — ItWorks" />
+  <meta property="og:description" content="30 minutes. No pitch. A focused conversation about your growth." />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+      "gsap/ScrollTrigger.js": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav" aria-label="Primary">
+    <a class="nav__brand" href="index.html"><span class="nav__logo">IW</span>ItWorks</a>
+    <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <nav class="nav__links" id="nav-links">
+      <a href="services.html">Services</a>
+      <a href="case-studies.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn-primary" href="#discovery-form" data-magnetic>Talk to Us</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <span class="eyebrow">Book Your Discovery Call</span>
+        <h1>Tell us about <span class="text-gradient">your business.</span></h1>
+        <p>Fill in the short form below — we use your answers to arrive at your Discovery Call prepared with tailored ideas, not a generic pitch.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem;">
+      <div class="container split" style="align-items:start;">
+
+        <!-- How it works -->
+        <div data-reveal>
+          <div class="grid" style="gap:1.2rem;">
+            <div class="card"><div class="card__icon">📋</div><h3>1. Complete the form</h3><p>Takes 2 minutes. Budget, role, challenge, timeline — helps us come prepared.</p></div>
+            <div class="card"><div class="card__icon">📧</div><h3>2. Instant confirmation</h3><p>You'll receive an auto-reply with a direct link to book your slot in our calendar.</p></div>
+            <div class="card"><div class="card__icon">🚀</div><h3>3. Your Discovery Call</h3><p>30 minutes. No pitch. Just a focused conversation about your growth — we come ready.</p></div>
+          </div>
+          <div class="cta-band" style="margin-top:1.4rem;padding:1.8rem;">
+            <p style="margin-bottom:1rem;">Or skip the form —</p>
+            <!-- TODO: replace # with your Calendly / booking link -->
+            <a class="btn btn-ghost" href="#" data-magnetic>📅 Book a time directly in our calendar</a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form class="form" id="discovery-form" novalidate data-reveal>
+          <div class="form__success" role="status">✓ Thanks — your request is in. We'll be in touch shortly with a link to book your slot. (Demo: this form is not yet wired to a backend — see README.)</div>
+
+          <div class="form__row">
+            <div class="field"><label for="first">First Name *</label><input id="first" name="firstName" type="text" required autocomplete="given-name" /></div>
+            <div class="field"><label for="last">Last Name *</label><input id="last" name="lastName" type="text" required autocomplete="family-name" /></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="email">Work Email *</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+            <div class="field"><label for="company">Company *</label><input id="company" name="company" type="text" required autocomplete="organization" /></div>
+          </div>
+
+          <p class="eyebrow" style="margin:1rem 0;">Help us prepare for your call</p>
+
+          <div class="form__row">
+            <div class="field">
+              <label for="budget">💰 Annual IT / Technology Budget</label>
+              <select id="budget" name="budget">
+                <option value="">Select budget range...</option>
+                <option>Under £5,000</option><option>£5,000 – £20,000</option><option>£20,000 – £50,000</option><option>£50,000 – £100,000</option><option>£100,000+</option><option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="role">👤 Your Role</label>
+              <select id="role" name="role">
+                <option value="">Select your role...</option>
+                <option>CEO / Founder</option><option>CTO / IT Director</option><option>Operations Director</option><option>Marketing Director</option><option>Department Head</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="need">🎯 Primary Business Need</label>
+              <select id="need" name="need">
+                <option value="">Biggest challenge...</option>
+                <option>Business Growth & Revenue</option><option>AI & Process Automation</option><option>IT Infrastructure & Cloud</option><option>Cybersecurity</option><option>Digital Transformation</option><option>Customer Experience</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="timeline">⏱️ When are you looking to start?</label>
+              <select id="timeline" name="timeline">
+                <option value="">Select timeline...</option>
+                <option>Immediately — I need this now</option><option>Within 1 month</option><option>1–3 months</option><option>3–6 months</option><option>Just exploring options</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:1.4rem;">
+            <label for="message">Tell us more about your goals</label>
+            <textarea id="message" name="message" placeholder="What's the biggest bottleneck you'd love to remove?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-magnetic>Request Discovery Call →</button>
+          <p class="form__note">No commitment. No spam. We handle your data in line with GDPR.</p>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand"><a class="nav__brand" href="index.html"><span class="nav__logo">IW</span>ItWorks</a><p>AI-first managed services. We don't just keep your systems running — we use AI to actively grow your business. UK · UAE · USA · Pakistan.</p></div>
+        <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="case-studies.html">Work</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Services</h4><ul><li><a href="services.html">Cloud Automation</a></li><li><a href="services.html">AI Security</a></li><li><a href="services.html">Managed Support</a></li><li><a href="services.html">Automation</a></li></ul></div>
+        <div><h4>Get in touch</h4><ul><li><a href="contact.html">Book a Discovery Call</a></li><li><a href="contact.html">Request a Quote</a></li></ul></div>
+      </div>
+      <div class="footer__bottom"><span>© <span data-year>2026</span> ItWorks. AI-First Managed Services.</span><span class="footer__regions"><span>🇬🇧 UK</span><span>🇦🇪 UAE</span><span>🇺🇸 USA</span><span>🇵🇰 Pakistan</span></span></div>
+    </div>
+  </footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
